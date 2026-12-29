@@ -1,0 +1,939 @@
+/* ตั้งค่าพื้นฐานของเว็บไซต์ */* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #F1F8FC;
+    color: #243746;
+    line-height: 1.6;
+}
+
+/* ส่วนหัวเว็บไซต์ */
+.header {
+    position: relative;
+    overflow: hidden;
+    background-image:
+        linear-gradient(
+            90deg,
+            #087FC2 0%,
+            rgba(8, 127, 194, 0.95) 35%,
+            rgba(8, 127, 194, 0.45) 65%,
+            rgba(8, 127, 194, 0) 100%
+        ),
+        url("images/pathumwan.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: white;
+    padding: 20px 40px;
+}
+
+header .logo-area {
+    position: relative;
+    z-index: 1;
+}
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.logo-area img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+.logo-area img {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+    background-color: white;
+    border-radius: 10px;
+    padding: 5px;
+}
+
+.logo-area h1 {
+    font-size: 25px;
+    letter-spacing: 1px;
+}
+
+.logo-area p {
+    font-size: 14px;
+}
+
+/* พื้นที่เนื้อหาหลัก */
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 30px auto;
+}
+
+/* แถบชื่อโครงการ */
+.project-banner {
+    background-color: #087FC2;
+    color: white;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.project-banner h2 {
+    font-size: 23px;
+}
+
+
+.project-banner p {
+    margin-top: 5px;
+}
+
+/* ข้อความต้อนรับ */
+.welcome {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.welcome h2 {
+    color: #087FC2;
+    margin-bottom: 10px;
+}
+
+.welcome p {
+    color: #526575;
+}
+
+/* การ์ดรายงาน */
+.report-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.report-card {
+    background-color: white;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-top: 5px solid #08B8D7;
+}
+
+.report-card h3 {
+    color: #087FC2;
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.report-card p {
+    color: #526575;
+    margin-bottom: 20px;
+}
+
+/* ปุ่ม */
+.report-card button {
+    background-color: #087FC2;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.report-card button:hover {
+    background-color: #065F91;
+}
+
+/* ข้อความแจ้งเตือน */
+.notice {
+    background-color: #DDF4FC;
+    color: #087FC2;
+    padding: 18px;
+    text-align: center;
+    border-radius: 10px;
+    margin-top: 30px;
+}
+
+/* ส่วนท้ายเว็บไซต์ */
+.footer {
+    background-color: #075D8C;
+    color: white;
+    text-align: center;
+    padding: 18px;
+    margin-top: 40px;
+}
+
+/* รองรับหน้าจอโทรศัพท์ */
+@media (max-width: 650px) {
+    .header {
+        padding: 18px;
+    }
+}
+
+    .logo-area h1 {
+        font-size: 18px;
+    }
+
+    .logo-area p {
+        font-size: 12px;
+    }
+
+    .report-options {
+        grid-template-columns: 1fr;
+    }
+
+    .project-banner h2 {
+        font-size: 19px;  }  
+        
+
+header {
+    position: relative;
+    overflow: hidden;
+    background-image:
+        linear-gradient(
+            90deg,
+            #087FC2 0%,
+            rgba(8, 127, 194, 0.75) 50%,
+            rgba(8, 127, 194, 0.15) 100%
+        ),
+        url("images/pathumwan.jpg");
+    background-size: cover, cover;
+    background-position: center, right 20px center;
+    background-repeat: no-repeat;
+}
+
+header .logo-area {
+    position: relative;
+    z-index: 1}
+.project-name {
+    font-size: 20px;
+    font-weight: bold;
+    color: #FFFFFF;
+    margin-top: 5px;
+}
+
+/* ================================
+   หน้าเข้าสู่ระบบ NEO727
+================================ */
+
+[hidden] {
+    display: none !important;
+}
+
+.login-section {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    background: linear-gradient(135deg, #EAF7FD, #DDF4FC);
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    background: #FFFFFF;
+    padding: 35px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(8, 127, 194, 0.15);
+    border-top: 5px solid #08B8D7;
+}
+
+.login-card img {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+.login-card h2 {
+    color: #087FC2;
+    margin-bottom: 5px;
+}
+
+.login-card p {
+    color: #526575;
+    margin-bottom: 20px;
+}
+
+.login-card input {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 15px;
+    border: 1px solid #C8DFEA;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+}
+
+.login-card input:focus {
+    border-color: #087FC2;
+    box-shadow: 0 0 5px rgba(8, 127, 194, 0.2);
+}
+
+.login-card button {
+    width: 100%;
+    padding: 13px;
+    background: #087FC2;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.login-card button:hover {
+    background: #065F91;
+}
+
+#login-message {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #D93025;
+}
+
+#logout-button {
+    padding: 9px 18px;
+    background: #075D8C;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* หน้าต่างรายละเอียดรายงาน */
+.report-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: 20px;
+}
+
+.report-modal-content {
+    background: #ffffff;
+    width: 100%;
+    max-width: 650px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 25px;
+    border-radius: 12px;
+    position: relative;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+}
+
+.report-modal-content h2 {
+    color: #087fc2;
+    margin-top: 0;
+}
+
+.report-modal-content p {
+    padding: 8px 0;
+    border-bottom: 1px solid #eeeeee;
+    line-height: 1.6;
+}
+
+.close-modal {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    border: none;
+    background: #eaf5fc;
+    color: #087fc2;
+    font-size: 20px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+
+/* ==========================================
+   NEO727 | SAFETY PERFORMANCE DASHBOARD
+   PROFESSIONAL RESPONSIVE DESIGN
+========================================== */
+
+body:has(#totalReports) {
+    background: #F3F6FA;
+    color: #263B4D;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+body:has(#totalReports) .header {
+    background: linear-gradient(110deg, #123B5D, #087FC2);
+    padding: 18px 4%;
+}
+
+body:has(#totalReports) .container {
+    width: 94%;
+    max-width: 1500px;
+    margin: 25px auto;
+}
+
+/* HEADER */
+
+body:has(#totalReports) .logo-area {
+    gap: 16px;
+}
+
+body:has(#totalReports) .logo-area img {
+    width: 68px;
+    height: 68px;
+}
+
+/* WELCOME */
+
+body:has(#totalReports) .welcome {
+    text-align: left;
+    margin-bottom: 22px;
+}
+
+body:has(#totalReports) .welcome > h2 {
+    color: #123B5D;
+    font-size: 25px;
+    margin: 22px 0 5px;
+}
+
+body:has(#totalReports) .welcome > p {
+    color: #64748B;
+    font-size: 14px;
+}
+
+/* CARDS */
+
+body:has(#totalReports) .report-card {
+    background: #FFFFFF;
+    border: 1px solid #E1EAF1;
+    border-top: 3px solid #087FC2;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 3px 12px rgba(18, 59, 93, 0.05);
+    min-width: 0;
+    text-align: left;
+}
+
+body:has(#totalReports) .report-card h3 {
+    color: #17486B;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+body:has(#totalReports) .report-card p {
+    color: #64748B;
+    font-size: 13px;
+}
+
+/* FILTER */
+
+body:has(#totalReports) .welcome .report-card {
+    margin-bottom: 20px;
+}
+
+body:has(#totalReports) .filter-container {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr) 120px minmax(0, 1fr);
+    gap: 12px;
+    align-items: center;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+}
+
+body:has(#totalReports) .filter-container label {
+    color: #526575;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+body:has(#totalReports) .filter-container input,
+body:has(#totalReports) .filter-container select {
+    width: 100%;
+    min-width: 0;
+    height: 42px;
+    padding: 9px 11px;
+    border: 1px solid #CBD5E1;
+    border-radius: 7px;
+    background: #FFFFFF;
+    color: #263B4D;
+    font-size: 13px;
+}
+
+body:has(#totalReports) .filter-container button {
+    grid-column: span 2;
+}
+
+/* KPI SUMMARY */
+
+body:has(#totalReports) .report-options:has(#totalReports) {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+}
+
+body:has(#totalReports) .report-options:has(#totalReports) .report-card {
+    min-height: 125px;
+    padding: 18px;
+}
+
+body:has(#totalReports) .report-options:has(#totalReports) h3 {
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+body:has(#totalReports) .report-options:has(#totalReports) h2 {
+    color: #123B5D;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+/* CHART GROUPS */
+
+body:has(#totalReports) .report-options:has(#statusChart),
+body:has(#totalReports) .report-options:has(#categoryChart) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+}
+
+body:has(#totalReports) .report-options:has(#categoryChart) .report-card:last-child {
+    grid-column: auto;
+}
+
+body:has(#totalReports) .report-options:has(#statusChart) .report-card {
+    min-height: 340px;
+}
+
+/* CHART CANVAS */
+
+body:has(#totalReports) .report-card canvas {
+    display: block;
+    width: 100% !important;
+    max-width: 100%;
+    max-height: 280px;
+}
+
+body:has(#totalReports) #trendChart {
+    max-height: 300px;
+}
+
+/* FULL WIDTH REPORTS */
+
+body:has(#totalReports) .container > .report-card {
+    margin: 20px 0;
+}
+
+body:has(#totalReports) .table-heading {
+    margin-bottom: 16px;
+}
+
+body:has(#totalReports) .table-heading h3 {
+    font-size: 18px;
+    color: #123B5D;
+}
+
+/* TABLE */
+
+body:has(#totalReports) #allReportsTable {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #E1EAF1;
+    border-radius: 8px;
+}
+
+body:has(#totalReports) .reports-table {
+    width: 100%;
+    min-width: 720px;
+    border-collapse: collapse;
+}
+
+body:has(#totalReports) .reports-table th {
+    background: #EAF2F8;
+    color: #17486B;
+    padding: 13px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+body:has(#totalReports) .reports-table td {
+    padding: 12px;
+    border-bottom: 1px solid #E8EEF3;
+}
+
+body:has(#totalReports) .reports-table tr:hover td {
+    background: #F5FAFD;
+}
+
+/* BUTTONS */
+
+body:has(#totalReports) button {
+    background: #087FC2;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 11px 17px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+body:has(#totalReports) button:hover {
+    background: #06689F;
+}
+
+/* FOOTER */
+
+body:has(#totalReports) .footer {
+    background: #123B5D;
+    margin-top: 35px;
+}
+
+/* TABLET */
+
+@media (max-width: 1050px) {
+    body:has(#totalReports) .report-options:has(#totalReports) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    body:has(#totalReports) .filter-container {
+        grid-template-columns: 110px minmax(0, 1fr);
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+    body:has(#totalReports) .header {
+        padding: 14px;
+    }
+
+    body:has(#totalReports) .logo-area {
+        gap: 10px;
+    }
+
+    body:has(#totalReports) .logo-area img {
+        width: 50px;
+        height: 50px;
+    }
+
+    body:has(#totalReports) .logo-area h1 {
+        font-size: 14px;
+        line-height: 1.4;
+    }
+
+    body:has(#totalReports) .logo-area p {
+        font-size: 10px;
+    }
+
+    body:has(#totalReports) .project-name {
+        font-size: 12px;
+    }
+
+    body:has(#totalReports) .container {
+        width: 94%;
+        margin: 15px auto;
+    }
+
+    body:has(#totalReports) .welcome > h2 {
+        font-size: 20px;
+        margin-top: 15px;
+    }
+
+    body:has(#totalReports) .welcome > p {
+        font-size: 12px;
+    }
+
+    body:has(#totalReports) .report-options:has(#totalReports) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    body:has(#totalReports) .report-options:has(#totalReports) .report-card {
+        min-height: 105px;
+        padding: 13px;
+    }
+
+    body:has(#totalReports) .report-options:has(#totalReports) h3 {
+        font-size: 12px;
+    }
+
+    body:has(#totalReports) .report-options:has(#totalReports) h2 {
+        font-size: 25px;
+    }
+
+    body:has(#totalReports) .report-options:has(#statusChart),
+    body:has(#totalReports) .report-options:has(#categoryChart) {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    body:has(#totalReports) .report-card {
+        padding: 15px;
+    }
+
+    body:has(#totalReports) .report-card canvas {
+        max-height: 250px;
+    }
+
+    body:has(#totalReports) .filter-container {
+        grid-template-columns: 1fr;
+        gap: 7px;
+    }
+
+    body:has(#totalReports) .filter-container button {
+        grid-column: auto;
+        width: 100%;
+    }
+
+    body:has(#totalReports) .reports-table {
+        min-width: 720px;
+    }
+
+    body:has(#totalReports) .table-heading h3 {
+        font-size: 16px;
+    }
+}
+
+/* ==========================================
+   NEO727 | RISK ASSESSMENT
+   PROFESSIONAL DESIGN
+========================================== */
+
+body:has(#riskLoginSection) {
+    background: #F3F6FA;
+    color: #263B4D;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+/* HEADER */
+body:has(#riskLoginSection) .dashboard-header {
+    position: relative;
+    padding: 28px 4%;
+    color: #FFFFFF;
+    background:
+        linear-gradient(110deg, #123B5D 0%, #087FC2 65%, rgba(8,127,194,.75) 100%),
+        url("images/pathumwan.jpg");
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 3px 12px rgba(18,59,93,.15);
+}
+
+body:has(#riskLoginSection) .dashboard-header h1 {
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    margin-bottom: 5px;
+}
+
+body:has(#riskLoginSection) .dashboard-header p {
+    font-size: 14px;
+    color: #EAF7FD;
+}
+
+/* MAIN CONTENT */
+body:has(#riskLoginSection) .dashboard-container {
+    width: 94%;
+    max-width: 1200px;
+    margin: 30px auto;
+}
+
+/* ALL CARDS */
+body:has(#riskLoginSection) .dashboard-card {
+    background: #FFFFFF;
+    border: 1px solid #E1EAF1;
+    border-top: 3px solid #087FC2;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 12px rgba(18,59,93,.05);
+}
+
+body:has(#riskLoginSection) .dashboard-card h2 {
+    color: #17486B;
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+body:has(#riskLoginSection) .dashboard-card p {
+    color: #526575;
+    line-height: 1.7;
+}
+
+/* LOGIN CARD */
+body:has(#riskLoginSection) #riskLoginSection {
+    max-width: 460px;
+    margin: 55px auto;
+    padding: 35px;
+    text-align: center;
+    border-top: 5px solid #08B8D7;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(8,127,194,.10);
+}
+
+body:has(#riskLoginSection) #riskLoginSection input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+}
+
+body:has(#riskLoginSection) #riskLoginSection input:focus {
+    border-color: #087FC2;
+    box-shadow: 0 0 5px rgba(8,127,194,.2);
+}
+
+/* BUTTONS */
+body:has(#riskLoginSection) button {
+    background: #087FC2;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 7px;
+    padding: 11px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s ease;
+}
+
+body:has(#riskLoginSection) button:hover {
+    background: #065F91;
+}
+
+body:has(#riskLoginSection) button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+/* REPORT LIST */
+body:has(#riskLoginSection) #riskReportList > div {
+    background: #FFFFFF;
+    border: 1px solid #E1EAF1 !important;
+    border-left: 4px solid #087FC2 !important;
+    border-radius: 10px !important;
+    padding: 18px !important;
+    margin-bottom: 14px !important;
+    box-shadow: 0 2px 8px rgba(18,59,93,.04);
+}
+
+body:has(#riskLoginSection) #riskReportList h3 {
+    color: #17486B;
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+body:has(#riskLoginSection) #riskReportList p {
+    margin-bottom: 10px;
+}
+
+/* REPORT DETAIL */
+body:has(#riskLoginSection) #riskDetailContent {
+    margin-top: 18px;
+}
+
+body:has(#riskLoginSection) #riskDetailContent p {
+    padding: 9px 0;
+    border-bottom: 1px solid #E8EEF3;
+    overflow-wrap: anywhere;
+}
+
+body:has(#riskLoginSection) #riskDetailContent h3 {
+    color: #17486B;
+    margin: 20px 0 12px;
+}
+
+body:has(#riskLoginSection) #riskDetailContent input,
+body:has(#riskLoginSection) #riskDetailContent select,
+body:has(#riskLoginSection) #riskDetailContent textarea {
+    border: 1px solid #CBD5E1;
+    border-radius: 7px;
+    background: #FFFFFF;
+    color: #263B4D;
+    font: inherit;
+    margin-top: 5px;
+}
+
+body:has(#riskLoginSection) #riskDetailContent input:focus,
+body:has(#riskLoginSection) #riskDetailContent select:focus,
+body:has(#riskLoginSection) #riskDetailContent textarea:focus {
+    outline: none;
+    border-color: #087FC2;
+    box-shadow: 0 0 5px rgba(8,127,194,.15);
+}
+
+body:has(#riskLoginSection) #riskDetailContent img {
+    border-radius: 8px;
+    border: 1px solid #E1EAF1;
+    background: #FFFFFF;
+}
+
+body:has(#riskLoginSection) #riskDetailContent hr {
+    border: 0;
+    border-top: 1px solid #DCE6EE;
+    margin: 22px 0;
+}
+
+/* MOBILE */
+@media (max-width: 650px) {
+    body:has(#riskLoginSection) .dashboard-header {
+        padding: 22px 18px;
+    }
+
+    body:has(#riskLoginSection) .dashboard-header h1 {
+        font-size: 19px;
+    }
+
+    body:has(#riskLoginSection) .dashboard-header p {
+        font-size: 12px;
+    }
+
+    body:has(#riskLoginSection) .dashboard-container {
+        width: 94%;
+        margin: 18px auto;
+    }
+
+    body:has(#riskLoginSection) .dashboard-card {
+        padding: 17px;
+    }
+
+    body:has(#riskLoginSection) #riskLoginSection {
+        margin: 25px auto;
+        padding: 25px 18px;
+    }
+}
+/* ปุ่มหน้า RISK ASSESSMENT ให้เหมือนเมนูหลัก */
+body:has(#riskLoginSection) button {
+    background-color: #087FC2;
+    color: #FFFFFF;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+body:has(#riskLoginSection) button:hover {
+    background-color: #065F91;
+}
+
+body:has(#riskLoginSection) button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#riskLoginSection button {
+    width: 100%;
+}

@@ -1,0 +1,1267 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAFETY PERFORMANCE DASHBOARD | NEO727</title>
+
+   <link rel="stylesheet" href="style.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo-area">
+            <img src="images/neo727-logo.jpg" alt="NEO727 Logo">
+            <div>
+                <h1>SAFETY PERFORMANCE DASHBOARD</h1>
+                <p>ภาพรวมและวิเคราะห์ผลการดำเนินงานด้านความปลอดภัย</p>
+                <p class="project-name">โครงการอาคารสำนักงานเขตปทุมวัน</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+       <section class="welcome">
+    
+<section class="report-card">
+    <h3>ตัวกรองข้อมูลรายงาน</h3>
+
+    <div class="filter-container">
+        <label>ตั้งแต่วันที่</label>
+        <input type="date" id="startDate">
+
+        <label>ถึงวันที่</label>
+        <input type="date" id="endDate">
+
+        <label>ประเภทรายงาน</label>
+        <select id="filterType">
+            <option value="">ทั้งหมด</option>
+            <option value="Unsafe Action">Unsafe Action</option>
+            <option value="Unsafe Condition">Unsafe Condition</option>
+        </select>
+
+        <label>สถานะ</label>
+        <select id="filterStatus">
+            <option value="">ทั้งหมด</option>
+            <option value="pending">รอดำเนินการ</option>
+            <option value="corrected">แก้ไขแล้ว</option>
+        </select>
+<label>พื้นที่ปฏิบัติงาน</label>
+<select id="filterLocation">
+    <option value="">ทั้งหมด</option>
+</select>
+
+<label>หัวข้อที่พบ</label>
+<select id="filterCategory">
+    <option value="">ทั้งหมด</option>
+</select>
+        <button type="button" onclick="applyFilters()">ค้นหาข้อมูล</button>
+        <button type="button" onclick="resetFilters()">ล้างตัวกรอง</button>
+    </div>
+</section>
+
+            <h2>Safety Performance Overview</h2>
+            <p>สรุปผลการรายงานและติดตามการแก้ไขสภาพการณ์และการกระทำที่ไม่ปลอดภัย</p>
+        </section>
+
+        <section class="report-options">
+            <div class="report-card">
+                <h3>รายงานทั้งหมด</h3>
+                <h2 id="totalReports">-</h2>
+            </div>
+
+            <div class="report-card">
+                <h3>รอดำเนินการ</h3>
+                <h2 id="pendingReports">-</h2>
+            </div>
+
+            <div class="report-card">
+                <h3>แก้ไขแล้ว</h3>
+                <h2 id="correctedReports">-</h2>
+            </div>
+
+            <div class="report-card">
+                <h3>อัตราการแก้ไข</h3>
+                <h2 id="correctionRate">-</h2>
+            </div>
+            <div class="report-card">
+    <h3>ระยะเวลาแก้ไขเฉลี่ย</h3>
+    <h2 id="averageCorrectionTime">-</h2>
+    <p>วัน</p>
+</div>
+        </section>
+
+        <section class="report-options">
+            <div class="report-card">
+                <h3>สถานะการแก้ไข</h3>
+                <canvas id="statusChart"></canvas>
+            </div>
+
+            <div class="report-card">
+                <h3>เปรียบเทียบประเภทการรายงาน</h3>
+                <canvas id="typeChart"></canvas>
+            </div>
+        </section>
+
+        <section class="report-card">
+            <h3>แนวโน้มการรายงาน</h3>
+            <canvas id="trendChart"></canvas>
+        </section><section class="report-options">
+
+    <div class="report-card">
+        <h3>วิเคราะห์ตามหัวข้อที่พบ</h3>
+        <canvas id="categoryChart"></canvas>
+    </div><div class="report-card">
+    <h3>สรุประดับความเสี่ยง</h3>
+    <canvas id="riskChart"></canvas>
+    <div id="riskSummary"></div>
+</div>
+
+    <div class="report-card">
+        <h3>วิเคราะห์ตามพื้นที่ปฏิบัติงาน</h3>
+        <canvas id="locationChart"></canvas>
+    </div>
+
+</section>
+
+<section class="report-card">
+    <h3>วิเคราะห์ตามตำแหน่งผู้รายงาน</h3>
+    <canvas id="positionChart"></canvas>
+</section>
+<section class="report-card">
+    <h3>สรุปผลการแก้ไขแยกตามพื้นที่ปฏิบัติงาน</h3>
+    <canvas id="locationStatusChart"></canvas>
+</section>
+        
+<section class="report-card all-reports-section">
+    <div class="table-heading">
+        <h3>รายการรายงานทั้งหมด</h3>
+        <p>รายการแจ้งเหตุและติดตามการแก้ไขความปลอดภัย</p>
+    </div>
+
+    <div id="allReportsTable">
+        กำลังโหลดข้อมูล...
+    </div>
+</section>
+
+
+        <button type="button" onclick="window.location.href='index.html'">
+            กลับหน้าหลัก
+        </button>
+
+    </main>
+
+    <footer class="footer">
+        <p>SAFETY OBSERVATION | NEO727 Co., Ltd.</p>
+    </footer>
+
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbwIXUggQRg6PIG9OKGAgxMpngxGyt6F5Fz9DITcB6YjDi7kiqCVW7P78OfRbvDcB6TH/exec";
+
+
+async function loadDashboard() {
+
+    // ตรวจสอบ Token จากหน้าเข้าสู่ระบบ
+    const token = sessionStorage.getItem("dashboardToken");
+
+    if (!token) {
+        window.location.replace("dashboard-login.html");
+        return;
+    }
+
+    try {
+        const response = await fetch(API_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "text/plain;charset=utf-8"
+            },
+            body: JSON.stringify({
+                action: "getDashboardData",
+                token: token
+            })
+        });
+
+        const result = await response.json();
+        console.log("ผลตอบกลับจากระบบ:", result);
+console.log("ข้อมูลรายงาน:", result.reports);
+
+        if (!result.success) {
+            sessionStorage.removeItem("dashboardToken");
+            window.location.replace("dashboard-login.html");
+            return;
+        }  
+
+        renderDashboard(result.reports || []);
+
+    } catch (error) {
+document.getElementById("allReportsTable").textContent =
+            "เกิดข้อผิดพลาดในการโหลดข้อมูล: " + error.message;
+    }
+}
+
+
+let allDashboardReports = [];
+
+function renderDashboard(reports) {
+    allDashboardReports = reports;
+
+    populateFilterOptions(reports);
+
+    renderDashboardView(reports);
+}
+
+function populateFilterOptions(reports) {
+    const locationSelect = document.getElementById("filterLocation");
+    const categorySelect = document.getElementById("filterCategory");
+
+    const locations = [...new Set(
+        reports.map(item => String(item.location || "").trim()).filter(Boolean)
+    )].sort();
+
+    const categories = [...new Set(
+        reports.map(item => String(item.category || "").trim()).filter(Boolean)
+    )].sort();
+
+    locationSelect.innerHTML = '<option value="">ทั้งหมด</option>';
+    categorySelect.innerHTML = '<option value="">ทั้งหมด</option>';
+
+    locations.forEach(location => {
+        const option = document.createElement("option");
+        option.value = location;
+        option.textContent = location;
+        locationSelect.appendChild(option);
+    });
+
+    categories.forEach(category => {
+        const option = document.createElement("option");
+        option.value = category;
+        option.textContent = category;
+        categorySelect.appendChild(option);
+    });
+}
+
+
+
+function renderDashboardView(reports) {
+    const total = reports.length;
+
+    const corrected = reports.filter(item =>
+        item.corrections && item.corrections.length > 0
+    ).length;
+
+    const pending = total - corrected;
+
+    const rate = total
+        ? (corrected / total * 100).toFixed(1)
+        : "0.0";
+
+    document.getElementById("totalReports").textContent = total;
+    document.getElementById("pendingReports").textContent = pending;
+    document.getElementById("correctedReports").textContent = corrected;
+    document.getElementById("correctionRate").textContent = rate + "%";
+
+    // คำนวณระยะเวลาแก้ไขเฉลี่ย
+    let totalDays = 0;
+    let correctionCount = 0;
+
+    function readDate(value) {
+        if (!value) return null;
+
+        const match = String(value).trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
+
+        if (!match) return null;
+
+        const year = Number(match[1]);
+        const month = Number(match[2]);
+        const day = Number(match[3]);
+
+        const date = new Date(Date.UTC(year, month - 1, day));
+
+        if (
+            date.getUTCFullYear() !== year ||
+            date.getUTCMonth() !== month - 1 ||
+            date.getUTCDate() !== day
+        ) return null;
+
+        return date;
+    }
+
+    reports.forEach(item => {
+        const reportDate = readDate(item.date);
+
+        if (!reportDate || !item.corrections) return;
+
+        item.corrections.forEach(correction => {
+            const correctionDate = readDate(correction.date);
+
+            if (!correctionDate) return;
+
+            const days = Math.round(
+                (correctionDate - reportDate) / 86400000
+            );
+
+            if (days >= 0) {
+                totalDays += days;
+                correctionCount++;
+            }
+        });
+    });
+
+    const averageDays = correctionCount
+        ? (totalDays / correctionCount).toFixed(1)
+        : "-";
+
+    document.getElementById("averageCorrectionTime").textContent = averageDays;
+
+    renderCharts(reports, corrected, pending);
+    renderAllReportsTable(reports);
+}
+
+
+
+function renderAllReportsTable(reports) {
+    const container = document.getElementById("allReportsTable");
+
+    if (!container) {
+        console.error("ไม่พบ allReportsTable");
+        return;
+    }
+
+    if (!reports || reports.length === 0) {
+        container.textContent = "ยังไม่มีข้อมูลรายงาน";
+        return;
+    }
+
+    const table = document.createElement("table");
+    table.className = "reports-table";
+
+    const thead = document.createElement("thead");
+    const headerRow = document.createElement("tr");
+
+    [
+        "ลำดับ",
+        "เลขที่รายงาน",
+        "ประเภท",
+        "ผู้รายงาน",
+        "วันที่",
+        "สถานที่",
+        "สถานะ"
+    ].forEach(label => {
+        const th = document.createElement("th");
+        th.textContent = label;
+        headerRow.appendChild(th);
+    });
+
+    thead.appendChild(headerRow);
+    table.appendChild(thead);
+
+    const tbody = document.createElement("tbody");
+
+    reports.forEach((item, index) => {
+        const tr = document.createElement("tr");
+
+        const values = [
+            index + 1,
+            item.reportNo || "-",
+            item.reportType || "-",
+            item.reporterName || "-",
+            item.date || "-",
+            item.location || "-",
+            item.corrections && item.corrections.length > 0
+                ? "แก้ไขแล้ว"
+                : "รอดำเนินการ"
+        ];
+
+        values.forEach(value => {
+            const td = document.createElement("td");
+            td.textContent = value;
+            tr.appendChild(td);
+        });
+tr.style.cursor = "pointer";
+tr.title = "คลิกเพื่อดูรายละเอียดรายงาน";
+
+tr.addEventListener("click", () => {
+    openReportModal(item);
+});
+        tbody.appendChild(tr);
+    });
+
+    table.appendChild(tbody);
+
+    container.replaceChildren(table);
+}
+
+
+let statusChartInstance = null;
+let typeChartInstance = null;
+let trendChartInstance = null;
+let categoryChartInstance = null;
+let locationChartInstance = null;
+let positionChartInstance = null;
+let locationStatusChartInstance = null;
+
+function renderCharts(reports, corrected, pending) { Chart.register(ChartDataLabels);
+
+    // ลบกราฟเดิมก่อนสร้างกราฟใหม่
+    if (statusChartInstance) statusChartInstance.destroy();
+    if (typeChartInstance) typeChartInstance.destroy();
+    if (trendChartInstance) trendChartInstance.destroy();if (categoryChartInstance) categoryChartInstance.destroy();
+if (locationChartInstance) locationChartInstance.destroy();
+if (positionChartInstance) positionChartInstance.destroy();
+
+    // กราฟสถานะการแก้ไข
+    statusChartInstance = new Chart(
+        document.getElementById("statusChart"), {
+            type: "doughnut",
+            data: {
+                labels: ["แก้ไขแล้ว", "รอดำเนินการ"],
+                datasets: [{
+                    data: [corrected, pending],
+                    backgroundColor: ["#16A085", "#F39C12"]
+                }]
+            },
+            options: {
+    responsive: true,
+    maintainAspectRatio: true,
+    plugins: {
+        legend: {
+            position: "bottom"
+        },
+        datalabels: {
+            color: "#FFFFFF",
+            font: {
+                weight: "bold",
+                size: 14
+            },
+            formatter: (value, context) => {
+                const data = context.dataset.data;
+                const total = data.reduce((sum, number) => sum + number, 0);
+
+                if (!total) return "0";
+
+                const percent = (value / total * 100).toFixed(1);
+                return value + " รายงาน\n" + percent + "%";
+            }
+        }
+    }
+}
+        }
+    );
+
+    // กราฟเปรียบเทียบประเภท
+    const actionCount = reports.filter(item =>
+        String(item.reportType).toLowerCase().includes("action")
+    ).length;
+
+    const conditionCount = reports.filter(item =>
+        String(item.reportType).toLowerCase().includes("condition")
+    ).length;
+
+    typeChartInstance = new Chart(
+        document.getElementById("typeChart"), {
+            type: "bar",
+            data: {
+                labels: ["Unsafe Action", "Unsafe Condition"],
+                datasets: [{
+                    label: "จำนวนรายงาน",
+                    data: [actionCount, conditionCount],
+                    backgroundColor: ["#087FC2", "#36B9CC"]
+                }]
+            },
+            options: {
+    responsive: true,
+    maintainAspectRatio: true,
+    plugins: {
+        legend: {
+            display: false
+        },
+        datalabels: {
+            anchor: "end",
+            align: "top",
+            color: "#263B4D",
+            font: {
+                weight: "bold",
+                size: 12
+            },
+            formatter: (value, context) => {
+                const total = context.dataset.data.reduce(
+                    (sum, number) => sum + number, 0
+                );
+
+                const percent = total
+                    ? (value / total * 100).toFixed(1)
+                    : "0.0";
+
+               return value + " รายงาน\n" + percent + "%";
+            }
+        }
+    
+    },
+    scales: {
+        y: {
+            beginAtZero: true,
+            grace: "15%",
+            ticks: {
+                precision: 0
+            }
+        }
+    }
+}
+}
+);
+    // กราฟแนวโน้มการรายงาน
+    const dailyCounts = {};
+
+    reports.forEach(item => {
+        const date = String(item.date || "").trim();
+
+        if (date) {
+            dailyCounts[date] = (dailyCounts[date] || 0) + 1;
+        }
+    });
+
+    const dates = Object.keys(dailyCounts).sort();
+
+    trendChartInstance = new Chart(
+        document.getElementById("trendChart"), {
+            type: "line",
+            data: {
+                labels: dates,
+                datasets: [{
+                    label: "จำนวนรายงาน",
+                    data: dates.map(date => dailyCounts[date]),
+                    borderColor: "#087FC2",
+                    backgroundColor: "rgba(8,127,194,0.15)",
+                    fill: true,
+                    tension: 0.3
+                }]
+            },
+            options: {
+    responsive: true,
+    maintainAspectRatio: true,
+    plugins: {
+        legend: {
+            display: false
+        },
+        datalabels: {
+            align: "top",
+            color: "#17486B",
+            font: {
+                weight: "bold",
+                size: 12
+            },
+formatter: (value) => Number(value).toLocaleString("th-TH")
+        }
+    },
+    scales: {
+        y: {
+            beginAtZero: true,
+            grace: "15%",
+            ticks: {
+                precision: 0
+            }
+        }
+    }
+}
+}
+);
+    // วิเคราะห์ตามหัวข้อที่พบ
+    const categoryCounts = {};
+
+    reports.forEach(item => {
+        const category = String(item.category || "ไม่ระบุ");
+        categoryCounts[category] = (categoryCounts[category] || 0) + 1;
+    });
+
+    categoryChartInstance = new Chart(
+        document.getElementById("categoryChart"), {
+            type: "bar",
+            data: {
+                labels: Object.keys(categoryCounts),
+                datasets: [{
+                    label: "จำนวนรายงาน",
+                    data: Object.values(categoryCounts),
+                    backgroundColor: "#36B9CC"
+                }]
+            },
+            options: {
+    responsive: true,
+    maintainAspectRatio: true,
+    indexAxis: "y",
+    plugins: {
+        legend: {
+            display: false
+        },
+        datalabels: {
+            anchor: "end",
+            align: "right",
+            color: "#263B4D",
+            font: {
+                weight: "bold",
+                size: 11
+            },
+            formatter: (value, context) => {
+                const total = context.dataset.data.reduce(
+                    (sum, number) => sum + number, 0
+                );
+
+                const percent = total
+                    ? (value / total * 100).toFixed(1)
+                    : "0.0";
+
+                return value + " รายงาน\n" + percent + "%";
+            }
+        }
+    }
+    },
+    scales: {
+        x: {
+            beginAtZero: true,
+            grace: "20%",
+            ticks: {
+                precision: 0
+            }
+        }
+    }
+}
+);
+    // วิเคราะห์ตามพื้นที่ปฏิบัติงาน
+    const locationCounts = {};
+
+    reports.forEach(item => {
+        const location = String(item.location || "ไม่ระบุ");
+        locationCounts[location] = (locationCounts[location] || 0) + 1;
+    });
+
+    locationChartInstance = new Chart(
+        document.getElementById("locationChart"), {
+            type: "bar",
+            data: {
+                labels: Object.keys(locationCounts),
+                datasets: [{
+                    label: "จำนวนรายงาน",
+                    data: Object.values(locationCounts),
+                    backgroundColor: "#087FC2"
+                }]
+            },
+            options: {
+    responsive: true,
+    maintainAspectRatio: true,
+    indexAxis: "y",
+    plugins: {
+        legend: {
+            display: false
+        },
+        datalabels: {
+            anchor: "end",
+            align: "right",
+            color: "#263B4D",
+            font: {
+    weight: "bold",
+    size: 12
+},
+            formatter: (value, context) => {
+                const total = context.dataset.data.reduce(
+                    (sum, number) => sum + number, 0
+                );
+
+                const percent = total
+                    ? (value / total * 100).toFixed(1)
+                    : "0.0";
+
+                return value + " รายงาน\n" + percent + "%";
+            }
+        }
+    }
+    },
+    scales: {
+        x: {
+            beginAtZero: true,
+            grace: "20%",
+            ticks: {
+                precision: 0
+            }
+        }
+    }
+}
+);
+    // วิเคราะห์ตามตำแหน่งผู้รายงาน
+    const positionCounts = {};
+
+    reports.forEach(item => {
+        const position = String(item.position || "ไม่ระบุ");
+        positionCounts[position] = (positionCounts[position] || 0) + 1;
+    });
+
+    positionChartInstance = new Chart(
+        document.getElementById("positionChart"), {
+            type: "doughnut",
+            data: {
+                labels: Object.keys(positionCounts),
+                datasets: [{
+                    data: Object.values(positionCounts)
+                }]
+            },
+            options: {
+    responsive: true,
+    maintainAspectRatio: true,
+    plugins: {
+        legend: { position: "bottom" },
+        datalabels: {
+            color: "#FFFFFF",
+            font: { weight: "bold", size: 12 },
+            formatter: (value, context) => {
+                const data = context.dataset.data;
+                const total = data.reduce((sum, number) => sum + number, 0);
+                const percent = total
+                    ? (value / total * 100).toFixed(1)
+                    : "0.0";
+
+                return value + " รายงาน\n" + percent + "%";
+            }
+        }
+    }
+}
+}
+ );
+    // สรุปผลการแก้ไขแยกตามพื้นที่ปฏิบัติงาน
+    const locationStatus = {};
+
+    reports.forEach(item => {
+        const location = String(item.location || "ไม่ระบุ");
+
+        if (!locationStatus[location]) {
+            locationStatus[location] = {
+                corrected: 0,
+                pending: 0
+            };
+        }
+
+        if (item.corrections && item.corrections.length > 0) {
+            locationStatus[location].corrected++;
+        } else {
+            locationStatus[location].pending++;
+        }
+    });
+
+    if (locationStatusChartInstance) {
+        locationStatusChartInstance.destroy();
+    }
+
+    locationStatusChartInstance = new Chart(
+        document.getElementById("locationStatusChart"), {
+            type: "bar",
+            data: {
+                labels: Object.keys(locationStatus),
+                datasets: [
+                    {
+                        label: "แก้ไขแล้ว",
+                        data: Object.values(locationStatus).map(item => item.corrected),
+                        backgroundColor: "#16A085"
+                    },
+                    {
+                        label: "รอดำเนินการ",
+                        data: Object.values(locationStatus).map(item => item.pending),
+                        backgroundColor: "#F39C12"
+                    }
+                ]
+            },
+            options: {
+    responsive: true,
+    maintainAspectRatio: true,
+    plugins: {
+        legend: { position: "bottom" },
+        datalabels: {
+            color: "#FFFFFF",
+            font: { weight: "bold", size: 11 },
+            formatter: (value, context) => {
+                const index = context.dataIndex;
+
+                const total = context.chart.data.datasets.reduce(
+                    (sum, dataset) =>
+                        sum + Number(dataset.data[index] || 0),
+                    0
+                );
+
+                if (!value || !total) return "";
+
+                const percent = (value / total * 100).toFixed(1);
+                return value + " | " + percent + "%";
+        }
+    }
+    },
+    scales: {
+        x: { stacked: true },
+        y: {
+            stacked: true,
+            beginAtZero: true,
+            ticks: { precision: 0 }
+        }
+    }
+}
+}
+);
+    // =================================
+    // กราฟสรุประดับความเสี่ยง
+    // =================================
+
+    const riskLevels = ["วิกฤต", "สูง", "ปานกลาง", "ต่ำ"];
+
+    const riskColors = [
+        "#B91C1C",
+        "#EA580C",
+        "#EAB308",
+        "#16A34A"
+    ];
+
+    const riskCounts = riskLevels.map(level =>
+        reports.filter(item =>
+            String(item.riskLevel || "").trim() === level
+        ).length
+    );
+
+    const totalReports = reports.length;
+    const assessedReports = riskCounts.reduce((sum, count) => sum + count, 0);
+    const unassessedReports = totalReports - assessedReports;
+
+    if (window.riskChartInstance) {
+        window.riskChartInstance.destroy();
+    }
+
+    window.riskChartInstance = new Chart(
+        document.getElementById("riskChart"), {
+            type: "doughnut",
+            data: {
+                labels: riskLevels,
+                datasets: [{
+                    data: riskCounts,
+                    backgroundColor: riskColors
+                }]
+            },
+          options: {
+    responsive: true,
+    maintainAspectRatio: true,
+    plugins: {
+        legend: { position: "bottom" },
+        datalabels: {
+            color: "#FFFFFF",
+            font: { weight: "bold", size: 12 },
+            formatter: (value, context) => {
+                const data = context.dataset.data;
+                const total = data.reduce((sum, number) => sum + number, 0);
+                const percent = total
+                    ? (value / total * 100).toFixed(1)
+                    : "0.0";
+
+                return value + " รายงาน\n" + percent + "%";
+            }
+        }
+    }
+}
+}
+);
+    // แสดงจำนวนและร้อยละ
+    const riskSummary = document.getElementById("riskSummary");
+    riskSummary.replaceChildren();
+
+    riskLevels.forEach((level, index) => {
+        const count = riskCounts[index];
+        const percent = totalReports > 0
+            ? ((count / totalReports) * 100).toFixed(1)
+            : "0.0";
+
+        const p = document.createElement("p");
+        p.style.color = riskColors[index];
+        p.style.fontWeight = "bold";
+
+        p.textContent =
+            level + " : " + count + " รายการ (" + percent + "%)";
+
+        riskSummary.appendChild(p);
+    });
+
+    const unassessed = document.createElement("p");
+    unassessed.textContent =
+        "ยังไม่ได้ประเมิน : " + unassessedReports + " รายการ";
+
+    riskSummary.appendChild(unassessed);
+}
+
+function applyFilters() {
+    const startDate = document.getElementById("startDate").value;
+    const endDate = document.getElementById("endDate").value;
+    const type = document.getElementById("filterType").value;
+    const status = document.getElementById("filterStatus").value;
+    const location = document.getElementById("filterLocation").value;
+    const category = document.getElementById("filterCategory").value;
+
+    const filtered = allDashboardReports.filter(item => {
+        const reportDate = String(item.date || "").substring(0, 10);
+
+        const dateMatch =
+            (!startDate || reportDate >= startDate) &&
+            (!endDate || reportDate <= endDate);
+
+        const typeText = String(item.reportType || "").toLowerCase();
+        const typeMatch = !type ||
+            typeText.includes(type.toLowerCase().replace("unsafe ", ""));
+
+        const isCorrected =
+            item.corrections && item.corrections.length > 0;
+
+        const statusMatch =
+            !status ||
+            (status === "corrected" && isCorrected) ||
+            (status === "pending" && !isCorrected);
+
+        const locationMatch =
+            !location || String(item.location || "").trim() === location;
+
+        const categoryMatch =
+            !category || String(item.category || "").trim() === category;
+
+        return dateMatch && typeMatch && statusMatch &&
+            locationMatch && categoryMatch;
+    });
+
+    renderDashboardView(filtered);
+}
+
+function resetFilters() {
+    document.getElementById("startDate").value = "";
+    document.getElementById("endDate").value = "";
+    document.getElementById("filterType").value = "";
+    document.getElementById("filterStatus").value = "";
+    document.getElementById("filterLocation").value = "";
+    document.getElementById("filterCategory").value = "";
+
+    renderDashboardView(allDashboardReports);
+}
+let selectedRiskReportNo = "";
+function openReportModal(item) {
+    const modal = document.getElementById("reportModal");
+    const content = document.getElementById("reportModalContent");
+
+    content.replaceChildren();
+
+    const fields = [
+        ["เลขที่รายงาน", item.reportNo],
+        ["ประเภท", item.reportType],
+        ["ชื่อผู้รายงาน", item.reporterName],
+        ["ตำแหน่ง", item.position],
+        ["วันที่", item.date],
+        ["เวลา", item.time],
+["สถานที่", item.location],
+["ประเภทอันตราย", item.hazardType],
+["หัวข้อที่พบ", item.category],
+["รายละเอียด", item.description],
+["สถานะ", item.status],
+["หมายเหตุการประเมิน", item.riskNote],
+["กำหนดแก้ไขภายใน", item.dueDate]
+    ];
+
+    fields.forEach(([label, value]) => {
+        const p = document.createElement("p");
+        const strong = document.createElement("strong");
+        strong.textContent = label + ": ";
+        p.appendChild(strong);
+        p.appendChild(document.createTextNode(value || "-"));
+        content.appendChild(p);
+    });
+// แสดงระดับความเสี่ยงด้วยสี
+if (item.riskLevel) {
+    const risk = document.createElement("p");
+    const label = document.createElement("strong");
+
+    label.textContent = "ระดับความเสี่ยง: ";
+
+    const value = document.createElement("span");
+    value.textContent = item.riskLevel;
+
+    const riskColors = {
+        "วิกฤต": "#B91C1C",
+        "สูง": "#EA580C",
+        "ปานกลาง": "#EAB308",
+        "ต่ำ": "#16A34A"
+    };
+
+    value.style.color = riskColors[item.riskLevel] || "#333333";
+    value.style.fontWeight = "bold";
+
+    risk.appendChild(label);
+    risk.appendChild(value);
+    content.appendChild(risk);
+}
+    
+const beforeImages = Array.isArray(item.beforeImages)
+    ? item.beforeImages
+    : (item.beforeImage ? [item.beforeImage] : []);
+
+if (beforeImages.length > 0) {
+    const heading = document.createElement("h3");
+    heading.textContent = "รูปภาพก่อนแก้ไข";
+    content.appendChild(heading);
+
+    const imageContainer = document.createElement("div");
+    imageContainer.style.display = "flex";
+    imageContainer.style.flexWrap = "wrap";
+    imageContainer.style.gap = "10px";
+
+    beforeImages.forEach((imageUrl, index) => {
+        const img = document.createElement("img");
+        img.src = imageUrl;
+        img.alt = "รูปภาพก่อนแก้ไข รูปที่ " + (index + 1);
+        img.style.width = "180px";
+        img.style.maxWidth = "100%";
+        img.style.maxHeight = "180px";
+        img.style.objectFit = "contain";
+        img.style.border = "1px solid #ddd";
+        img.style.borderRadius = "8px";
+
+        imageContainer.appendChild(img);
+    });
+
+    content.appendChild(imageContainer);
+}
+// แสดงรูปภาพหลังแก้ไข
+const corrections = Array.isArray(item.corrections)
+    ? item.corrections
+    : [];
+
+corrections.forEach((correction, correctionIndex) => {
+    const afterImages = Array.isArray(correction.afterImages)
+        ? correction.afterImages
+        : (correction.afterImage ? [correction.afterImage] : []);
+
+    if (afterImages.length === 0) return;
+
+    const heading = document.createElement("h3");
+    heading.textContent = "รูปภาพหลังแก้ไข ครั้งที่ " + (correctionIndex + 1);
+    heading.style.marginTop = "20px";
+    content.appendChild(heading);
+
+    const imageContainer = document.createElement("div");
+    imageContainer.style.display = "flex";
+    imageContainer.style.flexWrap = "wrap";
+    imageContainer.style.gap = "10px";
+
+    afterImages.forEach((imageUrl, index) => {
+        const img = document.createElement("img");
+        img.src = imageUrl;
+        img.alt = "รูปภาพหลังแก้ไข รูปที่ " + (index + 1);
+        img.style.width = "180px";
+        img.style.maxWidth = "100%";
+        img.style.maxHeight = "180px";
+        img.style.objectFit = "contain";
+        img.style.border = "1px solid #ddd";
+        img.style.borderRadius = "8px";
+
+        imageContainer.appendChild(img);
+    });
+
+    content.appendChild(imageContainer);
+});ห
+// ส่วนยืนยันผลประเมินโดย Safety
+selectedRiskReportNo = item.reportNo;
+
+const section = document.createElement("div");
+section.style.marginTop = "20px";
+section.style.padding = "15px";
+section.style.border = "1px solid #d9e2ec";
+section.style.borderRadius = "8px";
+
+const heading = document.createElement("h3");
+heading.textContent = "ยืนยันผลการประเมินความเสี่ยง";
+section.appendChild(heading);
+
+function addRiskInput(labelText, id, value = "") {
+    const label = document.createElement("label");
+    label.textContent = labelText;
+    label.style.display = "block";
+    label.style.marginTop = "12px";
+
+    const input = document.createElement("input");
+    input.type = "text";
+    input.id = id;
+    input.value = value;
+    input.style.width = "100%";
+    input.style.padding = "9px";
+    input.style.boxSizing = "border-box";
+
+    section.appendChild(label);
+    section.appendChild(input);
+}
+
+addRiskInput(
+    "ประเภทอันตราย",
+    "confirmHazardType",
+    item.hazardType || ""
+);
+
+const noteLabel = document.createElement("label");
+noteLabel.textContent = "หมายเหตุการประเมิน";
+noteLabel.style.display = "block";
+noteLabel.style.marginTop = "12px";
+
+const noteInput = document.createElement("textarea");
+noteInput.id = "confirmRiskNote";
+noteInput.value = item.riskNote || "";
+noteInput.rows = 3;
+noteInput.style.width = "100%";
+noteInput.style.padding = "9px";
+noteInput.style.boxSizing = "border-box";
+
+section.appendChild(noteLabel);
+section.appendChild(noteInput);
+
+const dueLabel = document.createElement("label");
+dueLabel.textContent = "กำหนดแก้ไขภายใน";
+dueLabel.style.display = "block";
+dueLabel.style.marginTop = "12px";
+
+const dueInput = document.createElement("input");
+dueInput.type = "date";
+dueInput.id = "confirmDueDate";
+dueInput.value = String(item.dueDate || "").substring(0, 10);
+dueInput.style.width = "100%";
+dueInput.style.padding = "9px";
+dueInput.style.boxSizing = "border-box";
+
+section.appendChild(dueLabel);
+section.appendChild(dueInput);
+
+function addRiskSelect(labelText, id) {
+    const label = document.createElement("label");
+    label.textContent = labelText;
+    label.style.display = "block";
+    label.style.marginTop = "12px";
+
+    const select = document.createElement("select");
+    select.id = id;
+    select.style.width = "100%";
+    select.style.padding = "9px";
+
+    const defaultOption = document.createElement("option");
+    defaultOption.value = "";
+    defaultOption.textContent = "เลือกคะแนน";
+    select.appendChild(defaultOption);
+
+    for (let i = 1; i <= 5; i++) {
+        const option = document.createElement("option");
+        option.value = i;
+        option.textContent = i;
+        select.appendChild(option);
+    }
+
+    section.appendChild(label);
+    section.appendChild(select);
+}
+
+addRiskSelect("คะแนนโอกาสเกิด (Likelihood)", "confirmLikelihood");
+addRiskSelect("คะแนนความรุนแรง (Severity)", "confirmSeverity");
+
+addRiskInput("ชื่อผู้ยืนยันผล", "confirmedBy");
+
+const passwordLabel = document.createElement("label");
+passwordLabel.textContent = "รหัสผ่าน Safety";
+passwordLabel.style.display = "block";
+passwordLabel.style.marginTop = "12px";
+
+const passwordInput = document.createElement("input");
+passwordInput.type = "password";
+passwordInput.id = "safetyPassword";
+passwordInput.style.width = "100%";
+passwordInput.style.padding = "9px";
+passwordInput.style.boxSizing = "border-box";
+
+section.appendChild(passwordLabel);
+section.appendChild(passwordInput);
+
+const saveButton = document.createElement("button");
+saveButton.textContent = "บันทึกผลยืนยันความเสี่ยง";
+saveButton.type = "button";
+saveButton.style.marginTop = "15px";
+saveButton.onclick = saveConfirmedRisk;
+
+section.appendChild(saveButton);
+content.appendChild(section);
+    modal.style.display = "flex";
+}
+
+async function saveConfirmedRisk() {
+    const hazardType = document.getElementById("confirmHazardType").value.trim();
+    const riskNote = document.getElementById("confirmRiskNote").value.trim();
+    const dueDate = document.getElementById("confirmDueDate").value;
+    const likelihood = document.getElementById("confirmLikelihood").value;
+    const severity = document.getElementById("confirmSeverity").value;
+    const confirmedBy = document.getElementById("confirmedBy").value.trim();
+    const safetyPassword = document.getElementById("safetyPassword").value;
+
+    if (!hazardType || !likelihood || !severity || !confirmedBy || !safetyPassword) {
+        alert("กรุณากรอกข้อมูลที่จำเป็นให้ครบ");
+        return;
+    }
+
+    const saveButton = document.querySelector("#reportModalContent button:last-child");
+    saveButton.disabled = true;
+    saveButton.textContent = "กำลังบันทึก...";
+
+    try {
+        const response = await fetch(API_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "text/plain;charset=utf-8"
+            },
+            body: JSON.stringify({
+                action: "confirmRiskAssessment",
+                token: sessionStorage.getItem("dashboardToken"),
+                reportNo: selectedRiskReportNo,
+                hazardType: hazardType,
+                riskNote: riskNote,
+                dueDate: dueDate,
+                likelihood: likelihood,
+                severity: severity,
+                confirmedBy: confirmedBy,
+                safetyPassword: safetyPassword
+            })
+        });
+
+        const result = await response.json();
+
+        if (!result.success) {
+            throw new Error(result.message || "บันทึกไม่สำเร็จ");
+        }
+
+        alert("บันทึกผลยืนยันความเสี่ยงเรียบร้อยแล้ว");
+        closeReportModal();
+        loadDashboard();
+
+    } catch (error) {
+        alert(error.message);
+        saveButton.disabled = false;
+        saveButton.textContent = "บันทึกผลยืนยันความเสี่ยง";
+    }
+}
+function closeReportModal() {
+    document.getElementById("reportModal").style.display = "none";
+}
+
+loadDashboard();
+</script>
+
+<!-- หน้าต่างแสดงรายละเอียดรายงาน -->
+<div id="reportModal" class="report-modal" style="display:none;">
+    <div class="report-modal-content">
+        <button type="button" onclick="closeReportModal()" class="close-modal">✕</button>
+        <h2>รายละเอียดรายงานความปลอดภัย</h2>
+        <div id="reportModalContent"></div>
+    </div>
+</div>
+
+</body>
+</html>

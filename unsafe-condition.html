@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNSAFE CONDITION | NEO727</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .form-container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 25px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+        }
+
+        .form-title {
+            color: #087FC2;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 15px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .submit-btn {
+            background: #087FC2;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .submit-btn:hover {
+            background: #05649b;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #087FC2;
+            text-decoration: none;
+        }
+
+        #imagePreview img {
+            max-width: 250px;
+            margin-top: 10px;
+            border-radius: 6px;
+        }
+
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="form-container">
+
+        <a href="index.html" class="back-btn">
+            ← Back to Home | กลับหน้าหลัก
+        </a>
+
+        <h2 class="form-title">
+            UNSAFE CONDITION REPORT
+            <br>
+            <small>แบบรายงานสภาพการณ์ที่ไม่ปลอดภัย</small>
+        </h2>
+
+        <form id="conditionForm">
+
+            <div class="form-group">
+                <label>Report Number / เลขที่รายงาน</label>
+                <input type="text" id="conditionNo" readonly>
+            </div>
+
+            <div class="form-group">
+                <label>Position / Responsibility – ตำแหน่ง / หน้าที่</label>
+                <select id="position" required>
+                    <option value="">-- Select Position / เลือกตำแหน่ง --</option>
+                    <option value="Project Manager – ผู้จัดการโครงการ">Project Manager – ผู้จัดการโครงการ</option>
+                    <option value="Project Engineer – วิศวกรโครงการ">Project Engineer – วิศวกรโครงการ</option>
+                    <option value="Site Engineer – วิศวกรสนาม">Site Engineer – วิศวกรสนาม</option>
+                    <option value="Safety Officer – เจ้าหน้าที่ความปลอดภัยในการทำงาน">Safety Officer – เจ้าหน้าที่ความปลอดภัยในการทำงาน</option>
+                    <option value="Foreman – โฟร์แมน">Foreman – โฟร์แมน</option>
+                    <option value="Store Keeper – เจ้าหน้าที่คลังวัสดุและอุปกรณ์">Store Keeper – เจ้าหน้าที่คลังวัสดุและอุปกรณ์</option>
+                    <option value="Contractor – ผู้รับเหมา">Contractor – ผู้รับเหมา</option>
+                    <option value="Other – อื่น ๆ">Other – อื่น ๆ</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Reporter Name / ชื่อผู้รายงาน</label>
+                <input type="text" id="reporterName"
+                    placeholder="Enter reporter name / ระบุชื่อผู้รายงาน" required>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Date / วันที่</label>
+                    <input type="date" id="conditionDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Time / เวลา</label>
+                    <input type="time" id="conditionTime" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Location / สถานที่พบ</label>
+                <input type="text" id="location"
+                    placeholder="Enter location / ระบุสถานที่" required>
+            </div>
+
+
+<div class="form-group">
+    <label>Hazard Type / ประเภทอันตราย</label>
+    <select id="hazardType" required>
+        <option value="">-- เลือกประเภทอันตราย --</option>
+        <option value="อันตรายทางกายภาพ">อันตรายทางกายภาพ (Physical Hazards)</option>
+        <option value="อันตรายจากสารเคมี">อันตรายจากสารเคมี (Chemical Hazards)</option>
+        <option value="อันตรายทางชีวภาพ">อันตรายทางชีวภาพ (Biological Hazards)</option>
+        <option value="อันตรายทางจิตใจ">อันตรายทางจิตใจ (Psychosocial Hazards)</option>
+        <option value="อันตรายต่อสุขภาพและการยศาสตร์">อันตรายต่อสุขภาพและการยศาสตร์ (Health & Ergonomic Hazards)</option>
+    </select>
+</div>
+
+<div class="form-group">
+    <label>Observation Category / หัวข้อที่พบ</label>
+    <select id="category" required disabled>
+        <option value="">-- กรุณาเลือกประเภทอันตรายก่อน --</option>
+    </select>
+</div>
+
+
+            <div class="form-group">
+                <label>Description / รายละเอียดสภาพการณ์ที่ไม่ปลอดภัย</label>
+                <textarea id="description" rows="4"
+                    placeholder="Describe the unsafe condition / อธิบายรายละเอียดสภาพการณ์ที่พบ"
+                    required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Before Correction Photo / รูปภาพก่อนแก้ไข</label>
+                <input type="file" id="beforePhoto" accept="image/*" required>
+                <div id="imagePreview"></div>
+                <small style="color:red;">* กรุณาแนบรูปภาพก่อนแก้ไขทุกครั้ง (จำเป็นต้องแนบ)</small>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submit-button">
+                Submit Report / ส่งรายงาน
+            </button>
+
+            <p id="form-message" role="status"></p>
+
+        </form>
+
+        <hr style="margin: 30px 0;">
+
+        <h3>Reported Unsafe Conditions / รายการรายงานสภาพการณ์ที่ไม่ปลอดภัย</h3>
+
+        <input
+            type="text"
+            id="searchCondition"
+            placeholder="Search by report number or reporter name / ค้นหาด้วยเลขที่รายงานหรือชื่อผู้รายงาน"
+            style="width:100%; padding:10px; margin-bottom:15px; box-sizing:border-box;"
+        >
+
+        <div id="conditionList"></div>
+
+    </div>
+
+    <script src="unsafe-condition.js"></script>
+</body>
+</html>

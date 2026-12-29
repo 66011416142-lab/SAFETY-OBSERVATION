@@ -1,0 +1,470 @@
+
+
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNSAFE ACTION | NEO727</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .form-container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 25px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+        }
+
+        .form-title {
+            color: #087FC2;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 15px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .submit-btn {
+            background: #087FC2;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .submit-btn:hover {
+            background: #05649b;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #087FC2;
+            text-decoration: none;
+        }
+
+        #imagePreview img {
+            max-width: 250px;
+            margin-top: 10px;
+            border-radius: 6px;
+        }
+
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="form-container">
+
+        <a href="index.html" class="back-btn">← Back to Home | กลับหน้าหลัก</a>
+
+        <h2 class="form-title">
+            UNSAFE ACTION REPORT
+            <br>
+            <small>แบบรายงานการกระทำที่ไม่ปลอดภัย</small>
+        </h2>
+
+        <form id="actionForm">
+
+            <div class="form-group">
+                <label>Report Number / เลขที่รายงาน</label>
+                <input type="text" id="actionNo" readonly>
+            </div>
+
+            <div class="form-group">
+                <label>Position / Responsibility – ตำแหน่ง / หน้าที่</label>
+                <select id="position" required>
+                    <option value="">-- Select Position / เลือกตำแหน่ง --</option>
+                    <option value="Project Manager – ผู้จัดการโครงการ">Project Manager – ผู้จัดการโครงการ</option>
+                    <option value="Project Engineer – วิศวกรโครงการ">Project Engineer – วิศวกรโครงการ</option>
+                    <option value="Site Engineer – วิศวกรสนาม">Site Engineer – วิศวกรสนาม</option>
+                    <option value="Safety Officer – เจ้าหน้าที่ความปลอดภัยในการทำงาน">Safety Officer – เจ้าหน้าที่ความปลอดภัยในการทำงาน</option>
+                    <option value="Store Keeper – เจ้าหน้าที่คลังวัสดุและอุปกรณ์">Store Keeper – เจ้าหน้าที่คลังวัสดุและอุปกรณ์</option>
+                    <option value="Contractor – ผู้รับเหมา">Contractor – ผู้รับเหมา</option>
+                    <option value="Other – อื่น ๆ">Other – อื่น ๆ</option>
+                </select>
+            </div>
+<div class="form-group">
+    <label>Reporter Name / ชื่อผู้รายงาน</label>
+    <input type="text" id="reporterName"
+        placeholder="Enter reporter name / ระบุชื่อผู้รายงาน" required>
+</div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Date / วันที่</label>
+                    <input type="date" id="actionDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Time / เวลา</label>
+                    <input type="time" id="actionTime" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Location / สถานที่พบ</label>
+                <input type="text" id="location" placeholder="Enter location / ระบุสถานที่" required>
+            </div>
+
+            <div class="form-group">
+                <label>Observation Category / หัวข้อการกระทำที่ไม่ปลอดภัย</label>
+                <select id="category" required>
+                    <option value="">-- Select Category / เลือกหัวข้อ --</option>
+                    <option value="Personal Protective Equipment (PPE) – อุปกรณ์ป้องกันส่วนบุคคล">Personal Protective Equipment (PPE) – อุปกรณ์ป้องกันส่วนบุคคล</option>
+                    <option value="Tools and Equipment – เครื่องมือและอุปกรณ์">Tools and Equipment – เครื่องมือและอุปกรณ์</option>
+                    <option value="Work Procedures – ขั้นตอนและวิธีการทำงาน">Work Procedures – ขั้นตอนและวิธีการทำงาน</option>
+                    <option value="Workplace Organization – การจัดพื้นที่ทำงาน">Workplace Organization – การจัดพื้นที่ทำงาน</option>
+                    <option value="Unsafe Behavior – พฤติกรรมการทำงานที่ไม่ปลอดภัย">Unsafe Behavior – พฤติกรรมการทำงานที่ไม่ปลอดภัย</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Description / รายละเอียดการกระทำที่ไม่ปลอดภัย</label>
+                <textarea id="description" rows="4" placeholder="Describe the unsafe action / อธิบายรายละเอียดที่พบ" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Before Correction Photo / รูปภาพก่อนแก้ไข</label>
+<input type="file" id="actionImage" accept="image/*" required>
+<small style="color:red;">* กรุณาแนบรูปภาพก่อนแก้ไขทุกครั้ง (จำเป็นต้องแนบ)</small>                <div id="imagePreview"></div>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Submit Report / ส่งรายงาน
+            </button>
+
+        </form>
+
+        <hr style="margin: 30px 0;">
+
+        <h3>Reported Unsafe Actions / รายการรายงานการกระทำที่ไม่ปลอดภัย</h3>
+
+        <input
+            type="text"
+            id="searchAction"
+            placeholder="Search by report number or reporter name / ค้นหาด้วยเลขที่รายงานหรือชื่อผู้รายงาน"
+            style="width:100%; padding:10px; margin-bottom:15px; box-sizing:border-box;"
+        >
+
+        <div id="actionList"></div>
+
+    </div>
+
+    <script>
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwIXUggQRg6PIG9OKGAgxMpngxGyt6F5Fz9DITcB6YjDi7kiqCVW7P78OfRbvDcB6TH/exec";
+        const STORAGE_KEY = "neo727_unsafe_actions";
+
+        let selectedImage = "";
+
+        function getActions() {
+            return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        }
+
+        function saveActions(data) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        }
+
+        
+function generateActionNo() {
+    const today = new Date();
+
+    const date = today.getFullYear() +
+        String(today.getMonth() + 1).padStart(2, "0") +
+        String(today.getDate()).padStart(2, "0");
+
+    const prefix = "ACT-" + date + "-";
+
+    const actions = getActions();
+
+    const numbers = actions
+        .map(item => item.id || "")
+        .filter(id => id.startsWith(prefix))
+        .map(id => Number(id.replace(prefix, "")))
+        .filter(number => Number.isInteger(number) && number > 0);
+
+    const nextNumber = numbers.length > 0
+        ? Math.max(...numbers) + 1
+        : 1;
+
+    return prefix + String(nextNumber).padStart(3, "0");
+}
+
+
+        function setDefaultValues() {
+            document.getElementById("actionNo").value = generateActionNo();
+
+            const now = new Date();
+            const localDate = new Date(
+                now.getTime() - now.getTimezoneOffset() * 60000
+            ).toISOString();
+
+            document.getElementById("actionDate").value = localDate.slice(0, 10);
+            document.getElementById("actionTime").value = localDate.slice(11, 16);
+        }
+
+        document.getElementById("actionImage").addEventListener("change", function () {
+            const file = this.files[0];
+            selectedImage = "";
+            document.getElementById("imagePreview").innerHTML = "";
+
+            if (!file) return;
+
+            if (!file.type.startsWith("image/")) {
+                alert("กรุณาเลือกไฟล์รูปภาพ");
+                this.value = "";
+                return;
+            }
+
+            const reader = new FileReader();
+
+            reader.onload = function (event) {
+                const img = new Image();
+
+                img.onload = function () {
+                    const maxSize = 1000;
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > maxSize || height > maxSize) {
+                        const ratio = Math.min(maxSize / width, maxSize / height);
+                        width *= ratio;
+                        height *= ratio;
+                    }
+
+                    const canvas = document.createElement("canvas");
+                    canvas.width = width;
+                    canvas.height = height;
+
+                    const ctx = canvas.getContext("2d");
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    selectedImage = canvas.toDataURL("image/jpeg", 0.7);
+
+                    document.getElementById("imagePreview").innerHTML =
+                        '<img src="' + selectedImage + '" alt="Before correction">';
+                };
+
+                img.src = event.target.result;
+            };
+
+            reader.readAsDataURL(file);
+        });
+
+        document.getElementById("actionForm").addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            if (!selectedImage) {
+                alert("กรุณาแนบรูปภาพก่อนส่งรายงาน");
+                return;
+            }
+
+            const report = {
+                id: document.getElementById("actionNo").value,
+                reporterName: document.getElementById("reporterName").value.trim(),
+                position: document.getElementById("position").value,
+                date: document.getElementById("actionDate").value,
+                time: document.getElementById("actionTime").value,
+                location: document.getElementById("location").value.trim(),
+                category: document.getElementById("category").value,
+                description: document.getElementById("description").value.trim(),
+                image: selectedImage,
+                status: "แจ้งปัญหา"
+            };
+
+const data = {
+    reportNo: report.id,
+    reportType: "Unsafe Action",
+    reporterName: report.reporterName,
+    position: report.position,
+    date: report.date,
+    time: report.time,
+    location: report.location,
+    category: report.category,
+    description: report.description,
+    image: report.image
+};
+
+
+       
+try {
+    const response = await fetch(SCRIPT_URL, {
+        method: "POST",
+        headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify(data)
+    });
+
+    const result = await response.json();
+
+    if (!result.success) {
+        throw new Error(result.message || "บันทึกข้อมูลไม่สำเร็จ");
+    }
+
+    const actions = getActions();
+    actions.push(report);
+    saveActions(actions);
+
+    alert("บันทึกรายงานลง Google Sheets เรียบร้อยแล้ว");
+
+    this.reset();
+    selectedImage = "";
+    document.getElementById("imagePreview").innerHTML = "";
+
+    setDefaultValues();
+    renderActions();
+
+} catch (error) {
+    alert("เกิดข้อผิดพลาด: " + error.message);
+}
+
+});
+
+
+           
+       
+async function searchActions() {
+    const keyword = document.getElementById("searchAction")
+        .value.trim();if (!keyword) {
+    document.getElementById("actionList").innerHTML = "";
+    return;
+}
+
+    const list = document.getElementById("actionList");
+    list.textContent = "กำลังค้นหารายงาน...";
+
+    try {
+        const response = await fetch(SCRIPT_URL, {
+            method: "POST",
+            body: JSON.stringify({
+                action: "searchReports",
+                reportType: "Unsafe Action",
+                keyword: keyword
+            })
+        });
+
+        const result = await response.json();
+
+        if (!result.success) {
+            throw new Error(result.message || "ค้นหาไม่สำเร็จ");
+        }
+
+        const actions = result.reports.map(item => ({
+            id: item.reportNo,
+            reporterName: item.reporterName,
+            position: item.position,
+            date: item.date,
+            time: item.time,
+            location: item.location,
+            category: item.category,
+            description: item.description,
+            image: item.image,
+status: item.status,
+corrections: item.corrections || []
+        }));
+
+        renderActions(actions);
+
+    } catch (error) {
+        list.textContent = "เกิดข้อผิดพลาด: " + error.message;
+    }
+}
+
+
+        
+function renderActions(data = getActions()) {
+    const list = document.getElementById("actionList");
+
+    if (data.length === 0) {
+        list.innerHTML = "<p>ไม่พบรายการรายงาน</p>";
+        return;
+    }
+
+    list.innerHTML = data.map(item => `
+        <div style="border:1px solid #ddd; padding:15px; margin-bottom:15px; border-radius:8px;">
+            <h4>${item.id}</h4>
+            <p><strong>Reporter / ผู้รายงาน:</strong> ${item.reporterName || "-"}</p>
+            <p><strong>Position / ตำแหน่ง:</strong> ${item.position || "-"}</p>
+            <p><strong>Date / วันที่:</strong> ${item.date || "-"}</p>
+            <p><strong>Time / เวลา:</strong> ${item.time || "-"}</p>
+            <p><strong>Location / สถานที่:</strong> ${item.location || "-"}</p>
+            <p><strong>Category / หัวข้อ:</strong> ${item.category || "-"}</p>
+            <p><strong>Description / รายละเอียด:</strong> ${item.description || "-"}</p>
+            <p><strong>Status / สถานะ:</strong> ${item.status || "-"}</p>
+
+            ${item.image ? `
+                <p><strong>Before Correction / ก่อนแก้ไข:</strong></p>
+                <img src="${item.image}" referrerpolicy="no-referrer"
+     style="max-width:250px; border-radius:6px;"
+     onerror="this.alt='ไม่สามารถโหลดรูปภาพได้';">
+            ` : ""}
+
+            <hr>
+            <h4 style="color:#087FC2;">Correction Details / รายละเอียดการแก้ไข</h4>
+
+            ${(item.corrections && item.corrections.length > 0)
+                ? item.corrections.map(c => `
+                    <div style="background:#F1F8FC; padding:12px; margin-top:10px; border-radius:8px;">
+                        <p><strong>รายละเอียดการแก้ไข:</strong> ${c.detail || "-"}</p>
+                        <p><strong>ผู้รับผิดชอบ:</strong> ${c.responsible || "-"}</p>
+                        <p><strong>วันที่แก้ไข:</strong> ${c.date || "-"}</p>
+                        <p><strong>เวลา:</strong> ${c.time || "-"}</p>
+                        <p><strong>ผู้บันทึก:</strong> ${c.username || "-"}</p>
+                        ${c.afterImage ? `
+                            <p><strong>After Correction / หลังแก้ไข:</strong></p>
+                            <img src="${c.afterImage}" referrerpolicy="no-referrer"
+     style="max-width:250px; border-radius:6px;"
+     onerror="this.alt='ไม่สามารถโหลดรูปภาพได้';">
+                        ` : ""}
+                    </div>
+                `).join("")
+                : "<p>ยังไม่มีการบันทึกผลการแก้ไข</p>"
+            }
+        </div>
+    `).join("");
+}
+
+        document.getElementById("searchAction")
+            .addEventListener("input", searchActions);
+
+        setDefaultValues();
+searchActions();
+    </script>
+
+</body>
+</html>
+

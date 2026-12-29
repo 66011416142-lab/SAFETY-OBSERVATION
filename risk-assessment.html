@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RISK ASSESSMENT | NEO727</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="dashboard-header">
+        <h1>RISK ASSESSMENT | NEO727</h1>
+        <p>ระบบตรวจสอบและยืนยันผลการประเมินความเสี่ยง</p>
+        <p>โครงการอาคารสำนักงานเขตปทุมวัน</p>
+    </header>
+
+    <main class="dashboard-container">
+
+    <section class="dashboard-card" id="riskLoginSection">
+        <h2>เข้าสู่ระบบเจ้าหน้าที่ Safety</h2>
+        <p>กรุณากรอกรหัสผ่านเพื่อเข้าสู่ระบบประเมินความเสี่ยง</p>
+
+        <input
+            type="password"
+            id="riskPassword"
+            placeholder="รหัสผ่าน Safety"
+            style="width:100%; padding:12px; margin:10px 0;"
+        >
+
+        <button onclick="loginRiskAssessment()">
+            เข้าสู่ระบบ
+        </button>
+
+        <p id="loginMessage"></p>
+    </section>
+
+    <section class="dashboard-card" id="riskListSection"
+             style="display:none;">
+        <h2>รายการรายงานทั้งหมด</h2>
+        <div id="riskReportList">กำลังโหลดข้อมูล...</div>
+    </section>
+
+    <section class="dashboard-card" id="riskDetailSection"
+             style="display:none;">
+        <h2>รายละเอียดและยืนยันผลการประเมิน</h2>
+        <div id="riskDetailContent"></div>
+
+    </section>
+
+</main>
+
+    <script>
+        const API_URL = "https://script.google.com/macros/s/AKfycbwIXUggQRg6PIG9OKGAgxMpngxGyt6F5Fz9DITcB6YjDi7kiqCVW7P78OfRbvDcB6TH/exec";
+        let riskToken = "";
+
+async function loginRiskAssessment() {
+    const password = document.getElementById("riskPassword").value;
+    const message = document.getElementById("loginMessage");
+
+    if (!password) {
+        message.textContent = "กรุณากรอกรหัสผ่าน";
+        return;
+    }
+
+    message.textContent = "กำลังตรวจสอบ...";
+
+    try {
+        const response = await fetch(API_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "text/plain;charset=utf-8"
+            },
+            body: JSON.stringify({
+                action: "verifyRiskAssessmentPassword",
+                password: password
+            })
+        });
+
+        const result = await response.json();
+
+        if (!result.success) {
+            throw new Error(result.message || "เข้าสู่ระบบไม่สำเร็จ");
+        }
+
+        riskToken = result.token;
+
+        document.getElementById("riskLoginSection").style.display = "none";
+        document.getElementById("riskListSection").style.display = "block";
+
+        loadRiskReports();
+
+    } catch (error) {
+        message.textContent = error.message;
+    }
+}
+        async function loadRiskReports() {
+    const list = document.getElementById("riskReportList");
+    list.textContent = "กำลังโหลดรายงาน...";
+
+    try {
+        const response = await fetch(API_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "text/plain;charset=utf-8"
+            },
+            body: JSON.stringify({
+                action: "getRiskAssessmentData",
+                token: riskToken
+            })
+        });
+
+        const result = await response.json();
+
+        if (!result.success) {
+            throw new Error(result.message || "โหลดรายงานไม่สำเร็จ");
+        }
+
+        list.innerHTML = "";
+
+        if (!result.reports || result.reports.length === 0) {
+            list.textContent = "ยังไม่มีรายงานในระบบ";
+            return;
+        }
+
+        result.reports.forEach(report => {
+            const card = document.createElement("div");
+            card.style.border = "1px solid #d9e2ec";
+            card.style.borderRadius = "8px";
+            card.style.padding = "15px";
+            card.style.marginBottom = "12px";
+
+            const title = document.createElement("h3");
+            title.textContent = report.reportNo;
+
+            const detail = document.createElement("p");
+            detail.textContent =
+                report.reportType + " | " +
+                report.reporterName + " | " +
+                report.location;
+
+            const risk = document.createElement("p");
+            risk.textContent =
+                "ระดับความเสี่ยง: " +
+                (report.riskLevel || "รอตรวจสอบ");
+
+            const button = document.createElement("button");
+            button.textContent = "ตรวจสอบและประเมิน";
+            button.onclick = function () {
+                openRiskReport(report);
+            };
+
+            card.appendChild(title);
+            card.appendChild(detail);
+            card.appendChild(risk);
+            card.appendChild(button);
+
+            list.appendChild(card);
+        });
+
+    } catch (error) {
+        list.textContent = error.message;
+    }
+}
+
+function openRiskReport(report) {
+    const section = document.getElementById("riskDetailSection");
+    const content = document.getElementById("riskDetailContent");
+
+    section.style.display = "block";
+    content.innerHTML = "";
+
+    function addField(label, value) {
+        const p = document.createElement("p");
+        p.textContent = label + ": " + (value || "-");
+        content.appendChild(p);
+    }
+
+    function addInput(label, id, type, value) {
+        const wrapper = document.createElement("div");
+        wrapper.style.marginBottom = "12px";
+
+        const text = document.createElement("label");
+        text.textContent = label;
+        text.style.display = "block";
+        text.style.marginBottom = "5px";
+
+        const input = document.createElement("input");
+        input.type = type;
+        input.id = id;
+        input.value = value || "";
+        input.style.width = "100%";
+        input.style.padding = "10px";
+        input.style.boxSizing = "border-box";
+
+        wrapper.appendChild(text);
+        wrapper.appendChild(input);
+        content.appendChild(wrapper);
+    }
+
+    function addSelect(label, id, value) {
+        const wrapper = document.createElement("div");
+        wrapper.style.marginBottom = "12px";
+
+        const text = document.createElement("label");
+        text.textContent = label;
+        text.style.display = "block";
+        text.style.marginBottom = "5px";
+
+        const select = document.createElement("select");
+        select.id = id;
+        select.style.width = "100%";
+        select.style.padding = "10px";
+
+        const empty = document.createElement("option");
+        empty.value = "";
+        empty.textContent = "กรุณาเลือก";
+        select.appendChild(empty);
+
+        for (let i = 1; i <= 5; i++) {
+            const option = document.createElement("option");
+            option.value = i;
+            option.textContent = i;
+            select.appendChild(option);
+        }
+
+        select.value = value || "";
+        wrapper.appendChild(text);
+        wrapper.appendChild(select);
+        content.appendChild(wrapper);
+    }
+
+    addField("เลขที่รายงาน", report.reportNo);
+    addField("ประเภทรายงาน", report.reportType);
+    addField("ชื่อผู้รายงาน", report.reporterName);
+    addField("ตำแหน่ง", report.position);
+    addField("วันที่", report.date);
+    addField("เวลา", report.time);
+    addField("สถานที่", report.location);
+    addField("หัวข้อที่พบ", report.category);
+    addField("รายละเอียด", report.description);
+    addField("สถานะ", report.status);
+    addField("ระดับความเสี่ยงเบื้องต้น", report.riskLevel);
+    addField("คะแนนความเสี่ยงเบื้องต้น", report.riskScore);
+    addField("หมายเหตุการประเมิน", report.riskNote);
+    addField("กำหนดแก้ไขภายใน", report.dueDate);
+
+    

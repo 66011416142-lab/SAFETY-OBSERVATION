@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAFETY REPORT | NEO727</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .form-container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 25px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,.1);
+        }
+        .form-title { color: #087FC2; margin-bottom: 20px; }
+        .form-group { margin-bottom: 18px; }
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }.field-help {
+    display: block;
+    color: #6B7280;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-top: 4px;
+    margin-bottom: 8px;
+    font-weight: normal;
+}
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 15px;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .submit-btn {
+            background: #087FC2;
+            color: white;
+            border: 0;
+            padding: 12px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #087FC2;
+            text-decoration: none;
+        }
+        #imagePreview img {
+            max-width: 250px;
+            margin-top: 10px;
+            border-radius: 6px;
+        }
+        @media (max-width: 600px) {
+            .form-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+<div class="form-container">
+
+    <a href="index.html" class="back-btn">
+        ← Back to Home | กลับหน้าหลัก
+    </a>
+
+    <h2 class="form-title">
+        SAFETY OBSERVATION REPORT
+        <br>
+        <small>แบบรายงานความปลอดภัยในการทำงาน</small>
+    </h2>
+
+    <form id="reportForm">
+
+        <div class="form-group">
+            <label>Report Type / ประเภทการรายงาน</label>
+            <select id="reportType" required>
+                <option value="">-- เลือกประเภทการรายงาน --</option>
+                <option value="Unsafe Condition">Unsafe Condition – สภาพการณ์ที่ไม่ปลอดภัย</option>
+                <option value="Unsafe Action">Unsafe Action – การกระทำที่ไม่ปลอดภัย</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Report Number / เลขที่รายงาน</label>
+            <input type="text" id="reportNo" readonly>
+        </div>
+
+        <div class="form-group">
+            <label>Position / Responsibility – ตำแหน่ง / หน้าที่</label>
+            <small class="field-help">
+    กรุณาเลือกตำแหน่งหรือหน้าที่ของผู้รายงาน
+</small>
+            <select id="position" required>
+                <option value="">-- เลือกตำแหน่ง --</option>
+                <option value="Project Manager – ผู้จัดการโครงการ">Project Manager – ผู้จัดการโครงการ</option>
+                <option value="Project Engineer – วิศวกรโครงการ">Project Engineer – วิศวกรโครงการ</option>
+                <option value="Site Engineer – วิศวกรสนาม">Site Engineer – วิศวกรสนาม</option>
+                <option value="Safety Officer – เจ้าหน้าที่ความปลอดภัยในการทำงาน">Safety Officer – เจ้าหน้าที่ความปลอดภัยในการทำงาน</option>
+                <option value="Foreman – โฟร์แมน">Foreman – โฟร์แมน</option>
+                <option value="Store Keeper – เจ้าหน้าที่คลังวัสดุและอุปกรณ์">Store Keeper – เจ้าหน้าที่คลังวัสดุและอุปกรณ์</option>
+                <option value="Contractor – ผู้รับเหมา">Contractor – ผู้รับเหมา</option>
+                <option value="Other – อื่น ๆ">Other – อื่น ๆ</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Reporter Name / ชื่อผู้รายงาน</label><small class="field-help">
+    กรุณาระบุชื่อ–นามสกุลของผู้รายงาน
+</small>
+            <input type="text" id="reporterName" required>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Date / วันที่</label><small class="field-help">
+    ระบุวันที่ตรวจพบเหตุการณ์หรือปัญหา
+</small>
+                <input type="date" id="reportDate" required>
+            </div>
+            <div class="form-group">
+                <label>Time / เวลา</label><small class="field-help">
+    ระบุเวลาที่ตรวจพบเหตุการณ์หรือปัญหา
+</small>
+                <input type="time" id="reportTime" required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Location / สถานที่พบ</label><small class="field-help">
+    กรุณาระบุบริเวณหรือจุดที่ตรวจพบให้ชัดเจน
+</small>
+            <input type="text" id="location" required>
+        </div>
+
+        <div id="conditionFields" hidden>
+            <div class="form-group">
+                <label>Hazard Type / ประเภทอันตราย</label><small class="field-help">
+    กรุณาเลือกประเภทอันตรายที่เกี่ยวข้องกับสิ่งที่ตรวจพบ
+</small>
+                <select id="hazardType">
+                    <option value="">-- เลือกประเภทอันตราย --</option>
+                    <option value="อันตรายทางกายภาพ">อันตรายทางกายภาพ</option>
+                    <option value="อันตรายจากสารเคมี">อันตรายจากสารเคมี</option>
+                    <option value="อันตรายทางชีวภาพ">อันตรายทางชีวภาพ</option>
+                    <option value="อันตรายทางจิตใจ">อันตรายทางจิตใจ</option>
+                    <option value="อันตรายต่อสุขภาพและการยศาสตร์">อันตรายต่อสุขภาพและการยศาสตร์</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label id="categoryLabel">Observation Category / หัวข้อที่พบ</label><small class="field-help">
+    กรุณาเลือกหัวข้อที่ตรงกับลักษณะของสิ่งที่ตรวจพบ
+</small>
+            <select id="category" required>
+                <option value="">-- เลือกหัวข้อที่พบ --</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Description / รายละเอียดที่พบ</label><small class="field-help">
+    โปรดอธิบายลักษณะเหตุการณ์หรือปัญหาที่พบ รวมถึงสาเหตุและความเสี่ยงที่อาจเกิดขึ้น (ถ้าทราบ)
+</small>
+            <textarea id="description" rows="4" required></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Before Correction Photo / รูปภาพก่อนแก้ไข</label><small class="field-help">
+    กรุณาแนบภาพถ่ายแสดงสภาพปัญหาหรือเหตุการณ์ที่ตรวจพบก่อนดำเนินการแก้ไข
+</small>
+            <input type="file" id="beforePhoto" accept="image/*" multiple required>
+            <div id="imagePreview"></div>
+            <small class="field-help">
+    กรุณาแนบภาพถ่ายก่อนแก้ไข จำนวน 1–8 รูป เพื่อแสดงรายละเอียดของเหตุการณ์หรือสภาพปัญหาที่ตรวจพบ
+</small></small>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submit-button">
+            Submit Report / ส่งรายงาน
+        </button>
+
+        <p id="form-message" role="status"></p>
+
+    </form>
+</div>
+
+<script src="report.js"></script>
+</body>
+</html>

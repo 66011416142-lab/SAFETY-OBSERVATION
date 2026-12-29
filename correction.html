@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แก้ไขรายงาน | NEO727</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .login-box {
+            max-width: 420px;
+            margin: 70px auto;
+            padding: 30px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        .password-wrapper {
+            display: flex;
+            margin: 20px 0;
+        }
+
+        .password-wrapper input {
+            flex: 1;
+            min-width: 0;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px 0 0 6px;
+            box-sizing: border-box;
+        }
+
+        .password-wrapper button {
+            padding: 0 16px;
+            border: 1px solid #ccc;
+            background: #f3f7fa;
+            cursor: pointer;
+            border-radius: 0 6px 6px 0;
+        }
+
+        #correction-login-message {
+            color: #d93025;
+            margin-top: 12px;
+        }
+
+        #report-result img {
+            max-width: 250px;
+            height: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="logo-area">
+            <img src="images/neo727-logo.jpg" alt="NEO727 Logo">
+            <div>
+                <h1>CORRECTION REPORT</h1>
+                <p>ระบบบันทึกผลการแก้ไขรายงาน</p>
+                <p class="project-name">โครงการอาคารสำนักงานเขตปทุมวัน</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- หน้าเข้าสู่ระบบ -->
+        <section class="login-box" id="correction-login">
+
+            <h2>เข้าสู่ระบบแก้ไขรายงาน</h2>
+            <p>กรุณากรอกรหัสผ่านเพื่อบันทึกผลการแก้ไข</p>
+
+            <form id="correction-login-form">
+
+                <div class="password-wrapper">
+                    <input
+                        type="password"
+                        id="correction-password"
+                        placeholder="กรอกรหัสผ่าน"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        id="toggle-password"
+                        aria-label="แสดงหรือซ่อนรหัสผ่าน"
+                    >👁</button>
+                </div>
+
+                <button type="submit">เข้าสู่ระบบ</button>
+
+                <p id="correction-login-message"></p>
+
+            </form>
+        </section>
+
+        <!-- แบบฟอร์มแก้ไขรายงาน -->
+        <section id="correction-form-section" hidden>
+
+            <div class="welcome">
+                <h2>บันทึกผลการแก้ไขรายงาน</h2>
+                <p>กรุณากรอกข้อมูลการดำเนินการแก้ไขให้ครบถ้วน</p>
+            </div>
+
+            <form id="correction-form" class="report-card">
+
+                <label>เลขที่รายงาน</label>
+                <input
+                    type="text"
+                    id="report-no"
+                    required
+                    placeholder="เช่น NEO-001"
+                >
+
+                <button type="button" id="search-report-btn">
+                    ค้นหารายงาน
+                </button>
+
+                <div id="report-result"></div>
+
+                <label>รายละเอียดการแก้ไข</label>
+                <textarea
+                    id="correction-detail"
+                    required
+                    placeholder="ระบุรายละเอียดการแก้ไข"
+                ></textarea>
+
+                <label>ผู้รับผิดชอบการแก้ไข</label>
+                <input type="text" id="responsible" required>
+
+                <label>วันที่ดำเนินการแก้ไข</label>
+                <input type="date" id="correction-date" required>
+
+                <label>เวลาแก้ไข</label>
+                <input type="time" id="correction-time" required>
+
+                <label>รูปภาพหลังแก้ไข</label>
+                <input
+    type="file"
+    id="after-photo"
+    accept="image/*"
+    multiple
+>
+
+                <button type="submit">บันทึกผลการแก้ไข</button>
+
+            </form>
+        </section>
+
+        <p style="text-align:center; margin-top:25px;">
+            <a href="index.html">กลับหน้าหลัก</a>
+        </p>
+
+    </main>
+
+    <script src="correction.js"></script>
+
+</body>
+</html>
